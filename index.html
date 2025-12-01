@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>colorcodegen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="header">Color Code Generator</h1>
+        
+        <div class="input-section">
+          <input type="text" id="textInput" placeholder="Enter your text..." value="">
+          
+          <div id="gradientControls">
+            <div class="gradient-endpoints">
+              <div class="color-control">
+                <label>Number of Colors:</label>
+                <input type="number" id="colorCount" value="2" min="2" max="10" onchange="updateColorInputs()">
+              </div>
+              <div id="colorInputsContainer">
+                <!-- Color inputs will be generated here -->
+              </div>
+              <div class="color-control">
+                <label>Color Steps:</label>
+                <input type="number" id="densityInput" value="5" min="2" max="20" onchange="generateCode()">
+              </div>
+            </div>
+      
+            <div class="color-presets">
+              <button class="color-presets-toggle">
+                <span>Preset Colors ▼</span>
+              </button>
+              <div class="color-presets-content">
+                <input type="text" id="presetSearch" placeholder="Search presets..." class="search-input">
+                <div class="color-preset-grid" id="presetGrid"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="preview-container">
+          <div class="preview-box">
+            <div class="label">Color Preview:</div>
+            <div class="preview" id="preview" style="font-size: 1.2em;">Preview will appear here...</div>
+            <button class="copy-btn" onclick="copyToClipboard()">Copy to Clipboard</button>
+          </div>
+          
+          <div class="preview-box">
+            <div class="label">HTML Color Code Output:</div>
+            <div class="preview" id="htmlPreview">Preview will appear here...</div>
+            <button class="copy-btn" onclick="copyHTMLFormat()">Copy HTML Format</button>
+          </div>
+          
+          <div class="preview-box">
+            <div class="label">Minecraft Output:</div>
+            <div class="minecraft-preview" id="minecraftPreview">Preview will appear here...</div>
+            <button class="copy-btn" onclick="copyMinecraftFormat()">Copy Minecraft Format</button>
+          </div>
+        </div>
+      
+        <div id="aiSuggestions" class="preview" style="display: none;">
+          AI suggestions will appear here...
+        </div>
+      </div>
+      <script src="script.js"></script>
+</body>
+</html>
